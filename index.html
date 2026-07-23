@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1d3b8b">
+  <meta name="description" content="A personal IELTS study portal with a 90-day plan and progress tracking.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>IELTS Master Portal</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#dashboard"><span class="brand-mark">I</span><span>IELTS <strong>Master</strong></span></a>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#dashboard" data-view="dashboard">⌂ <span>Dashboard</span></a>
+        <a class="nav-link" href="#plan" data-view="plan">▣ <span>90-Day Plan</span></a>
+        <a class="nav-link" href="#learn" data-view="learn">◫ <span>Learning Library</span></a>
+        <a class="nav-link" href="#practice" data-view="practice">✎ <span>Practice Lab</span></a>
+        <a class="nav-link" href="#progress" data-view="progress">↗ <span>Progress</span></a>
+      </nav>
+      <div class="sidebar-note"><span>YOUR TARGET</span><strong>Band 7.0+</strong><p>Small daily wins compound.</p></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><button class="menu-toggle" aria-label="Toggle navigation">☰</button><div><p class="eyebrow" id="pageKicker">YOUR PERSONAL SPACE</p><h1 id="pageTitle">Good evening, Mahadi.</h1></div><div class="top-actions"><span class="streak">⚡ <b id="streakCount">0</b> day streak</span><button class="avatar" aria-label="Profile">M</button></div></header>
+
+      <section class="view active" id="dashboard">
+        <div class="hero"><div><p class="eyebrow">DAY <span id="dayNumber">1</span> OF 90</p><h2>Build your English,<br><em>one focused day at a time.</em></h2><p class="hero-copy">Your plan is ready. Finish today’s sessions, then make space for a little review.</p><a class="button primary" href="#plan" data-view="plan">Continue today’s plan <span>→</span></a></div><div class="ring-wrap"><div class="progress-ring" id="overallRing"><div><strong id="overallPercent">0%</strong><span>complete</span></div></div><p><b id="completedCount">0</b> of <b id="totalCount">18</b> sessions completed</p></div></div>
+        <div class="section-heading"><div><p class="eyebrow">TODAY’S FOCUS</p><h2>Three sessions. One clear goal.</h2></div><span class="date-label" id="todayDate"></span></div>
+        <div class="today-grid" id="todaySessions"></div>
+        <div class="lower-grid"><section class="panel skill-panel"><div class="panel-title"><div><p class="eyebrow">SKILL BALANCE</p><h2>Your weekly rhythm</h2></div><span>Week 1</span></div><div class="skill-bars" id="skillBars"></div></section><section class="panel next-panel"><p class="eyebrow">UP NEXT</p><h2>Weekly mock test</h2><p>Measure your level after six focused study days.</p><div class="mock-meta"><span>Sunday</span><span>2 hr 45 min</span></div><button class="text-button" data-view="practice">View mock test →</button></section></div>
+      </section>
+
+      <section class="view" id="plan"><div class="section-heading plan-head"><div><p class="eyebrow">YOUR ROADMAP</p><h2>The 90-day IELTS plan</h2><p>Move through three deliberate phases. Check off every session as you go.</p></div><div class="phase-meter"><span>Current phase</span><b id="phaseLabel">Foundation</b></div></div><div class="phase-tabs"><button class="phase-tab active" data-phase="1">01 Foundation <small>Days 1–30</small></button><button class="phase-tab" data-phase="2">02 Building <small>Days 31–60</small></button><button class="phase-tab" data-phase="3">03 Band Push <small>Days 61–90</small></button></div><div class="plan-layout"><div id="weekList" class="week-list"></div><article class="day-detail" id="dayDetail"></article></div></section>
+
+      <section class="view" id="learn"><div class="section-heading"><div><p class="eyebrow">LEARNING LIBRARY</p><h2>Learn the patterns that lift your band.</h2><p>Clear, practical lessons—from foundations to advanced accuracy.</p></div></div><div class="library-grid" id="libraryGrid"></div></section>
+
+      <section class="view" id="practice"><div class="section-heading"><div><p class="eyebrow">PRACTICE LAB</p><h2>Train in real IELTS formats.</h2><p>Choose one focused exercise, or sit a timed weekly mock.</p></div></div><div class="practice-grid" id="practiceGrid"></div><section class="writing-workspace"><div><p class="eyebrow">WRITING TASK 2</p><h2>Opinion essay: practice prompt</h2><p>Some people believe university education should be free for everyone. To what extent do you agree or disagree?</p></div><div class="writing-actions"><button class="button primary" id="startWriting">Start 40-minute timer</button><button class="button secondary" id="showModel">Reveal model answer</button></div><div class="model-answer" id="modelAnswer" hidden><strong>Band 7 model structure</strong><p>Although free tertiary education would widen access, I believe a fully state-funded system is not always fair or sustainable. A targeted approach that supports disadvantaged students would create better outcomes.</p></div></section></section>
+
+      <section class="view" id="progress"><div class="section-heading"><div><p class="eyebrow">YOUR MOMENTUM</p><h2>Progress with purpose.</h2><p>Your completed lessons and mock-test results live here.</p></div></div><div class="stats-grid"><div class="stat"><span>Sessions finished</span><strong id="statSessions">0</strong><small>Keep the rhythm alive</small></div><div class="stat"><span>Current streak</span><strong><i id="statStreak">0</i> days</strong><small>Show up, even briefly</small></div><div class="stat"><span>Latest mock score</span><strong id="mockScore">—</strong><small>Take your first mock</small></div></div><section class="panel score-panel"><div><p class="eyebrow">MOCK TEST TRACKER</p><h2>Record your score</h2><p>Save a score after each weekly mock and watch your trend emerge.</p></div><form id="scoreForm"><label>Overall band<input id="scoreInput" type="number" min="0" max="9" step="0.5" placeholder="e.g. 6.5" required></label><button class="button primary">Save score</button></form><div class="score-history" id="scoreHistory"><span>No mock scores yet.</span></div></section></section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
