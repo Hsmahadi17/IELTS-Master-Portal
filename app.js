@@ -76,3 +76,19 @@ document.addEventListener('click',e=>{
   const module=e.target.closest('[data-course-module]'); if(module)openCourseModule(+module.dataset.courseIndex,+module.dataset.moduleIndex);
   const complete=e.target.closest('[data-complete-module]'); if(complete){const id=complete.dataset.completeModule;if(!completedModules().includes(id)){completedModules().push(id);save();toast('Module completed. Keep going.');}const [courseIndex,moduleIndex]=id.split(':').map(Number);renderCourse(courseIndex);openCourseModule(courseIndex,moduleIndex);}
 });
+
+// Keep the roadmap honest: only the four written Grammar lessons are available.
+function renderCourse(index){
+  const course=study.library[index], modules=(window.courseModules||{})[course[0]]||[], container=$('#grammarCourse');
+  if(!course)return; container.hidden=false;
+  const available=index===0?(window.grammarLessons||[]).length:0;
+  const complete=completedModules().filter(id=>id.startsWith(index+':')).length;
+  container.innerHTML=`<div class="grammar-course-head"><div><p class="eyebrow">${course[0].toUpperCase()}</p><h2>${course[0]} — 20 modules</h2><p>${available?'Four modules are ready to study now. The remaining modules are coming soon.':'This course outline is ready. Its lessons are coming soon.'}</p></div><span class="course-progress">${available?`${complete}/${available} complete`:'Coming soon'}</span></div><div class="module-grid">${modules.map((title,i)=>{const id=index+':'+i,ready=i<available,done=completedModules().includes(id);return `<button class="module-card ${done?'complete':''} ${ready?'available':'soon'}" data-course-module="${id}" data-course-index="${index}" data-module-index="${i}"><span>Module ${String(i+1).padStart(2,'0')}</span><b>${title}</b><small>${ready?(done?'Completed':'Available now'):'Coming soon'}</small></button>`}).join('')}</div><article class="module-stage" id="courseModuleStage"><p>Choose an available module to study. Modules marked “Coming soon” are not lessons yet.</p></article>`;
+}
+function openCourseModule(courseIndex,moduleIndex){
+  const course=study.library[courseIndex],title=(window.courseModules||{})[course[0]]?.[moduleIndex],stage=$('#courseModuleStage'),grammar=(window.grammarLessons||[])[moduleIndex];
+  if(!title||!stage)return;
+  if(courseIndex!==0||!grammar){stage.innerHTML=`<div class="coming-soon"><p class="eyebrow">MODULE ${String(+moduleIndex+1).padStart(2,'0')} OF 20</p><h3>${title}</h3><p>This module is coming soon.</p></div>`;stage.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
+  stage.innerHTML=`<div><p class="eyebrow">MODULE ${String(+moduleIndex+1).padStart(2,'0')} OF 20 · AVAILABLE NOW</p><h3>${title}</h3><p>${grammar.summary}</p><div class="module-notes">${grammar.sections.map(item=>`<p><b>${item[0]}:</b> ${item[1]}</p>`).join('')}<p><b>IELTS tip:</b> ${grammar.tip}</p></div><button class="button primary" data-complete-module="${courseIndex}:${moduleIndex}">Mark module complete</button></div>`;
+  stage.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
