@@ -27,3 +27,31 @@ document.addEventListener('click',e=>{const target=e.target.closest('[data-view]
 document.addEventListener('change',e=>{if(e.target.matches('[data-plan]')){const id=e.target.dataset.plan;e.target.checked?state.done.push(id):state.done=state.done.filter(x=>x!==id);save();renderDashboard();renderProgress();toast(e.target.checked?'Study item checked off.':'Study item unchecked.')}});
 $('#scoreForm').addEventListener('submit',e=>{e.preventDefault();const score=+$('#scoreInput').value;state.scores.push({score:score.toFixed(1),date:new Intl.DateTimeFormat('en',{month:'short',day:'numeric'}).format(new Date())});save();$('#scoreInput').value='';renderProgress();toast('Mock score saved.')});
 $('.menu-toggle').addEventListener('click',()=>$('.sidebar').classList.toggle('open'));ensureStreak();renderDashboard();renderPlan();renderLibrary();renderPractice();renderProgress();switchView(location.hash.slice(1)||'dashboard');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+
+// Lighthouse v1.1: self-contained Grammar Foundations course.
+function grammarDone(){ return state.grammarCompleted || (state.grammarCompleted=[]); }
+function renderGrammarCourse(){
+  const course=$('#grammarCourse'), lessons=window.grammarLessons||[], completed=grammarDone();
+  course.hidden=false;
+  course.innerHTML=`<div class="grammar-course-head"><div><p class="eyebrow">VERSION 1.1 · GRAMMAR FOUNDATION</p><h2>Grammar Foundations</h2><p>Four short lessons, each ending with a quick accuracy check.</p></div><span class="course-progress">${completed.length}/${lessons.length} complete</span></div><div class="grammar-list">${lessons.map((lesson,i)=>`<button class="grammar-lesson ${completed.includes(lesson.id)?'complete':''}" data-grammar="${lesson.id}"><span>${String(i+1).padStart(2,'0')}</span><div><b>${lesson.title}</b><small>${lesson.duration} · Foundation</small></div><i>${completed.includes(lesson.id)?'Completed':'Start'}</i></button>`).join('')}</div><div class="lesson-stage" id="lessonStage"><p>Select a lesson to begin. Your completion is saved on this device.</p></div>`;
+}
+function openGrammarLesson(id){
+  const lesson=(window.grammarLessons||[]).find(item=>item.id===id), stage=$('#lessonStage'); if(!lesson||!stage)return;
+  stage.innerHTML=`<article class="lesson-content"><div class="lesson-title"><div><p class="eyebrow">FOUNDATION · ${lesson.duration}</p><h3>${lesson.title}</h3></div><button class="text-button" data-close-grammar>Close</button></div><p class="lesson-summary">${lesson.summary}</p><div class="lesson-sections">${lesson.sections.map(section=>`<div><h4>${section[0]}</h4><p>${section[1]}</p></div>`).join('')}</div><aside class="grammar-tip"><b>IELTS tip</b><p>${lesson.tip}</p></aside><form class="grammar-check" data-grammar-check="${lesson.id}"><p class="eyebrow">QUICK CHECK</p><h4>${lesson.question.prompt}</h4>${lesson.question.options.map((option,i)=>`<label><input type="radio" name="answer" value="${i}"> ${option}</label>`).join('')}<button class="button primary">Check answer</button><p class="check-feedback" aria-live="polite"></p></form></article>`;
+  stage.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function checkGrammar(form){
+  const lesson=(window.grammarLessons||[]).find(item=>item.id===form.dataset.grammarCheck), picked=form.querySelector('input[name="answer"]:checked'), feedback=form.querySelector('.check-feedback');
+  if(!picked){feedback.textContent='Choose an answer first.';feedback.className='check-feedback incorrect';return;}
+  const correct=+picked.value===lesson.question.answer;
+  feedback.textContent=(correct?'Correct — ':'Not quite. ')+lesson.question.explanation;
+  feedback.className='check-feedback '+(correct?'correct':'incorrect');
+  if(correct&&!grammarDone().includes(lesson.id)){grammarDone().push(lesson.id);save();renderGrammarCourse();openGrammarLesson(lesson.id);toast('Grammar lesson completed. Great accuracy.');}
+}
+document.addEventListener('click',e=>{
+  const library=e.target.closest('[data-library]');
+  if(library&&+library.dataset.library===0){renderGrammarCourse();$('#grammarCourse').scrollIntoView({behavior:'smooth',block:'start'});}
+  const grammar=e.target.closest('[data-grammar]'); if(grammar)openGrammarLesson(grammar.dataset.grammar);
+  if(e.target.closest('[data-close-grammar]'))$('#lessonStage').innerHTML='<p>Select a lesson to begin. Your completion is saved on this device.</p>';
+});
+document.addEventListener('submit',e=>{if(e.target.matches('[data-grammar-check]')){e.preventDefault();checkGrammar(e.target);}});

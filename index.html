@@ -35,7 +35,7 @@
 
       <section class="view" id="plan"><div class="section-heading plan-head"><div><p class="eyebrow">YOUR ROADMAP</p><h2>The 90-day IELTS plan</h2><p>Move through three deliberate phases. Check off every session as you go.</p></div><div class="phase-meter"><span>Current phase</span><b id="phaseLabel">Foundation</b></div></div><div class="phase-tabs"><button class="phase-tab active" data-phase="1">01 Foundation <small>Days 1–30</small></button><button class="phase-tab" data-phase="2">02 Building <small>Days 31–60</small></button><button class="phase-tab" data-phase="3">03 Band Push <small>Days 61–90</small></button></div><div class="plan-layout"><div id="weekList" class="week-list"></div><article class="day-detail" id="dayDetail"></article></div></section>
 
-      <section class="view" id="learn"><div class="section-heading"><div><p class="eyebrow">LEARNING LIBRARY</p><h2>Learn the patterns that lift your band.</h2><p>Clear, practical lessons—from foundations to advanced accuracy.</p></div></div><div class="library-grid" id="libraryGrid"></div></section>
+      <section class="view" id="learn"><div class="section-heading"><div><p class="eyebrow">LEARNING LIBRARY</p><h2>Learn the patterns that lift your band.</h2><p>Clear, practical lessons—from foundations to advanced accuracy.</p></div></div><div class="library-grid" id="libraryGrid"></div><section class="grammar-course" id="grammarCourse" hidden aria-live="polite"></section></section>
 
       <section class="view" id="practice"><div class="section-heading"><div><p class="eyebrow">PRACTICE LAB</p><h2>Train in real IELTS formats.</h2><p>Choose one focused exercise, or sit a timed weekly mock.</p></div></div><div class="practice-grid" id="practiceGrid"></div><section class="writing-workspace"><div><p class="eyebrow">WRITING TASK 2</p><h2>Opinion essay: practice prompt</h2><p>Some people believe university education should be free for everyone. To what extent do you agree or disagree?</p></div><div class="writing-actions"><button class="button primary" id="startWriting">Start 40-minute timer</button><button class="button secondary" id="showModel">Reveal model answer</button></div><div class="model-answer" id="modelAnswer" hidden><strong>Band 7 model structure</strong><p>Although free tertiary education would widen access, I believe a fully state-funded system is not always fair or sustainable. A targeted approach that supports disadvantaged students would create better outcomes.</p></div></section></section>
 
@@ -43,6 +43,7 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>
+  <script src="data/grammar.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
